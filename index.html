@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="img-chest-press.jpg"><link rel="apple-touch-icon" href="img-chest-press.jpg"><meta name="theme-color" content="#16100b"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frank's Workout Log</title>
+
+<style>
+/* VOICE everyday, calm and encouraging, very legible
+   IDEA a native phone health app: grouped cards on soft grey
+   PICTURE the barbell card, then each machine's graph
+   COLOUR soft grey ground, white cards, one clear blue
+   TYPE the system face, bold large titles
+   LAYOUT one column: large title, picture card, grouped list */
+:root{color-scheme:dark;--bg:#16100b;--card:#251b13;--ink:#fbf2e8;--soft:#dccab7;--line:#4a3726;--panel:#38291d;--seg:#6a4f38;--c:#ffb35c;--red:light-dark(#d70015,#ff6961);--fill:#ee8a2c}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#3a2414 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:400 19px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:16px;-webkit-font-smoothing:antialiased}
+h1,h2,.big{font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:36px}h2{font-size:24px}
+.wrap{max-width:640px;margin:auto;padding-inline:18px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:52px;border-radius:14px;border:0;background:var(--panel);color:var(--c);padding:8px 16px;font-weight:600}
+button:active{opacity:.7}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.go{background:var(--fill);color:#fff;width:100%;min-height:56px;font-size:21px}
+.soft{color:var(--soft);font-size:18px}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:22px 0 0}
+#quote{margin:4px 0 0;color:#ffc98a;font-size:17px;font-weight:600;line-height:1.3}
+#today{margin-top:6px;color:var(--soft);font-weight:500;font-size:20px;display:flex;align-items:center;gap:10px}#today::before{content:'';flex:none;width:26px;height:26px;border-radius:6px;background:#ee8a2c linear-gradient(#ee8a2c 0 7px,#ffb35c 7px)}
+#scene{display:block;width:100%;height:104px;margin-top:14px;padding:12px 18px;border-radius:22px;background:linear-gradient(160deg,#ffb35c,#0062cc)}
+.tabs,.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:13px;padding:3px;margin-top:16px}
+.tabs button,.seg button{background:none;color:var(--ink);min-height:46px;border-radius:10px}
+.tabs [aria-pressed=true],.seg [aria-pressed=true]{background:var(--seg);box-shadow:0 1px 4px rgb(0 0 0/.16)}
+#status{padding:14px 0 0}
+@media(max-height:650px){#scene{display:none!important}}
+#back{background:none;padding:0 12px 0 0;min-height:50px;font-size:22px;font-weight:500;margin-bottom:2px}
+</style>
+<header><div class="wrap"><button id="back" hidden>&#8249; Back</button><span id="hicon" hidden></span><h1 id="title">Welcome, Frank</h1><p id="quote"></p><p id="today">You've got this!</p>
+<svg id="scene" viewBox="0 0 360 118" aria-hidden="true"><ellipse cx="180" cy="110" rx="165" ry="6" fill="#062a72"/><rect x="8" y="53" width="344" height="10" rx="5" fill="#c9d3e2"/><rect x="8" y="53" width="344" height="4" rx="2" fill="#fff"/><g id="pl"><rect x="78" y="4" width="22" height="106" rx="7" fill="#d9232e"/><rect x="78" y="4" width="7" height="106" rx="3.5" fill="#f26a70"/><rect x="54" y="16" width="20" height="82" rx="7" fill="#f4f6f9"/><rect x="67" y="16" width="7" height="82" rx="3.5" fill="#c9d3e2"/><rect x="34" y="30" width="16" height="54" rx="6" fill="#7fadff"/><rect x="104" y="46" width="9" height="24" rx="3" fill="#98a6bb"/></g><use href="#pl" transform="translate(360 0) scale(-1 1)"/></svg>
+</div></header>
+<div class="wrap"><p id="status" class="soft" role="status" hidden></p></div>
+<style>
+section{padding-top:16px}
+details{border-top:1px solid var(--line);margin-top:26px}details+details{margin-top:0}summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:52px;color:var(--c)}
+#tcard{display:none!important}
+#tiles{background:none!important;overflow:visible!important;border-radius:0!important;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gc{position:relative;display:block;text-align:left;border-radius:24px;padding:16px 18px 18px;min-height:clamp(124px,calc((100svh - 330px)*.45),230px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-weight:400;background:linear-gradient(150deg,color-mix(in srgb,var(--g) 62%,#101114),color-mix(in srgb,var(--g) 22%,#101114));border:1px solid color-mix(in srgb,var(--g) 55%,transparent)}
+.gc .top{display:flex;justify-content:space-between;align-items:flex-start}.gc .top svg{display:block;width:52px;height:52px;margin:-4px 0 0 -4px}
+.gc .vis{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;min-height:0;padding:6px 0}
+.vr{width:min(100%,108px,13svh);height:auto}.vs{width:100%;height:min(56px,8svh)}
+@media(max-height:700px){.gc{padding:12px 16px 14px}.gc.big .pic{width:28%}#quote{font-size:16px}.gc .top svg{width:42px;height:42px}.gc .vis{padding:2px 0;gap:6px}.gc.big .big2{font-size:46px}}
+.big2{font-size:44px;font-weight:700;line-height:1}.big2 small{font-size:24px;opacity:.75}
+.dts{display:flex;flex-wrap:wrap;gap:6px}.dts i{width:14px;height:14px;border-radius:50%;background:rgb(255 255 255/.22)}
+.gc b{display:block;font-size:clamp(21px,6.6vw,27px);margin-top:2px;font-weight:700;line-height:1.15;letter-spacing:-.01em;padding-right:22px}.gc .soft{display:block;margin-top:2px;letter-spacing:-.01em;color:rgb(255 255 255/.86)}
+.gc .cv{position:static;font-size:34px;line-height:1;color:#fff}
+.gc.big{grid-column:1/-1;min-height:clamp(150px,calc((100svh - 330px)*.55),280px)}
+.gc.big .cv{display:none}.gc.big .pic{position:absolute;right:16px;top:16px;width:32%;max-width:130px;aspect-ratio:1;object-fit:cover;border-radius:18px;border:2px solid rgb(255 255 255/.25)}
+.gc.big .top{padding-right:0}
+.gc.big b{font-size:clamp(24px,7.4vw,30px)}
+#home:has(#tiles:not([hidden])){margin-bottom:-12px}.gc.big .big2{font-size:56px}.gc.big .dts i{width:16px;height:16px}
+.gc.slim{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px}
+.gc.slim>svg{width:44px;height:44px;flex:none}.gc.slim>span:not(.cv){flex:1}.gc.slim b{margin:0;font-size:21px}
+.gc.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 16px;margin-top:4px}.gc.wide>svg:first-child{margin:0}
+.gc.wide .cv{position:static;transform:none}.gc.md .meter{grid-column:1/-1;margin:10px 0 0;height:12px;background:rgb(255 255 255/.14)}
+.gc.ask{background:linear-gradient(150deg,#7b45d6,#4b2c93);border-color:#8b5cf6}.gc.ask b{font-size:22px;padding-right:0}.gc.ask{grid-template-columns:40px minmax(0,1fr) auto}.gc.ask>svg:first-child{width:40px;height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button{min-height:50px;font-size:18px;font-weight:500;border-radius:22px;padding:6px 14px}
+#mtn{position:fixed;left:0;bottom:0;width:100%;height:110px;z-index:-1}
+#scene{display:none!important}
+.tc{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:linear-gradient(150deg,#173463,#1c1c1e 75%);color:var(--ink);border-radius:20px;padding:12px;margin-top:14px;min-height:108px;font-weight:400}
+.tc img,.tc svg{width:84px;height:84px;border-radius:16px;display:block}.tc b{display:block;font-size:24px;line-height:1.15}.tc .meter{margin:6px 0 4px;background:rgb(255 255 255/.16)}.tc .soft{display:block}
+.pill{background:var(--fill);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.party i{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+header .wrap{position:relative}#hicon{position:absolute;right:18px;top:0}#hicon svg{display:block;width:52px;height:52px;border-radius:15px;background:var(--card)}
+.lead{font-size:19px;font-weight:500}
+.lbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:8px 0 14px}.lbar .meter{margin:0}
+#list{background:none!important;display:grid;gap:10px;overflow:visible!important;border-radius:0!important}
+#list .row{background:var(--card);border-radius:16px;border:0;grid-template-columns:66px minmax(0,1fr) auto!important;padding:10px 14px 10px 10px}
+.ph{width:66px;height:66px;border-radius:13px;object-fit:cover;display:block;background:var(--panel)}
+#hicon img{display:block;width:66px;height:66px;border-radius:16px;object-fit:cover}#hicon img.av{width:64px;height:64px;border-radius:50%;border:3px solid #ee8a2c;box-shadow:0 0 0 4px rgb(238 138 44/.18)}
+.ban{display:block;width:100%;height:132px;object-fit:cover;border-radius:20px;margin:6px 0 14px;border:1px solid #4a3726}
+#list .row.dn{box-shadow:inset 5px 0 #8fcf5f}
+#list .act{background:var(--fill);color:#fff;border-radius:11px;padding:8px 15px}#list .dn .act{background:#5f9e3c}#list .act::after{content:none}
+#list .bd{width:54px;height:54px;border-radius:15px;background:linear-gradient(160deg,#2c2f36,#17181c)!important;font-size:22px}
+.wring{display:block;width:170px;height:170px;margin:0 auto}
+#whero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(22,16,11,0) 30%,rgba(22,16,11,.88) 100%),url(img-park.jpg) 45% 40%/cover;padding:70px 12px 16px;margin-bottom:14px;border:1px solid #4a3726}
+#whero .nice{margin:6px 0 0;color:#fff}
+.nice{border-left:4px solid #8fcf5f;padding-left:10px;margin:0 0 12px}
+.pcard{position:relative;overflow:hidden}.pcard>*{position:relative}.plate{position:absolute!important;right:-34px;top:-14px;width:150px;height:150px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two .trainer{margin:0;display:flex;align-items:center;gap:10px;padding:14px}.two svg{width:36px;height:36px;flex:none}.two .big{font-size:26px}.two .soft{font-size:15px;line-height:1.2;display:block}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-top:8px;font-weight:600;font-size:15px}.dots i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel);margin:6px auto 0}.dots .on i{background:var(--fill)}.dots svg{width:22px;height:22px}
+.hero{background:linear-gradient(160deg,var(--h1),var(--h2));color:#fff;border-radius:22px;padding:18px 20px;margin-bottom:14px}
+.hero .big{font-size:34px}.hero p{font-weight:600;margin-top:2px;color:rgb(255 255 255/.92)}
+.segs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:14px}.segs i{height:12px;border-radius:6px;background:rgb(255 255 255/.3)}.segs i.on{background:#fff}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center;font-size:15px;font-weight:600;--on:#fff;--off:rgb(255 255 255/.28)}
+.week span{display:flex;flex-direction:column;justify-content:flex-end;height:88px}.week b{font-size:15px}
+.week i{display:block;width:62%;max-width:22px;margin-inline:auto;border-radius:8px;background:var(--off);margin-bottom:3px}.week .on i{background:var(--on)}
+.hero{position:relative;overflow:hidden}.hero>*{position:relative}.hero .art{position:absolute;right:-10px;top:-12px;width:130px;height:130px;opacity:.22;pointer-events:none}
+.tile .act{display:flex;align-items:center;gap:6px}
+.bd{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}.bd svg{width:28px;height:28px}
+.tile{grid-template-columns:44px minmax(0,1fr) auto!important;min-height:72px!important}#tiles .tile{min-height:66px!important;padding-block:10px}
+a.go{display:grid;place-items:center;text-decoration:none;border-radius:14px;font-weight:600}
+.ti{width:44px;height:44px;border-radius:11px}
+#list,#tiles{background:var(--card);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;min-height:76px;text-align:left;background:none;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line);padding:14px 18px}
+.row:last-child{border-bottom:0}.row:active{background:var(--panel);opacity:1}
+.row b{font-size:21px;font-weight:600;line-height:1.2;display:block}
+.row .act{color:var(--c);font-weight:600}.row .act::after{content:" \203A";font-size:24px;font-weight:400;color:var(--soft)}
+.trainer{background:var(--card);border-radius:18px;padding:18px;margin-top:20px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.facts>div{font-size:17px;line-height:1.25;color:var(--soft)}
+.facts .big{font-size:32px;white-space:nowrap;color:var(--c)}
+.feed{border-top:1px solid var(--line);padding:12px 0}
+.feed div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+#nextm svg{width:72px;height:72px;display:block}
+.meter{height:12px;border-radius:6px;background:var(--panel);overflow:hidden;margin:8px 0 6px}.meter i{display:block;height:100%;background:var(--c);border-radius:6px}
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}.medals>div{background:var(--card);border-radius:16px;padding:12px 4px}.medals>.won{background:linear-gradient(#4a3a12,var(--card) 70%)}
+.medals svg{width:70px;height:70px;display:block;margin:0 auto 6px}.medals b{display:block;line-height:1.15;font-weight:600;font-size:16px}.medals .soft{line-height:1.25;display:block;font-size:16px}
+</style>
+<main class="wrap">
+<div id="home"><div class="trainer" id="trainer" hidden></div><div id="tcard"></div><div id="tiles"></div>
+<section id="vwalk" hidden><div id="whero"></div><form id="wform" class="trainer" style="margin-top:0" novalidate><label for="mi" id="wmsg">Miles walked today</label><div class="step"><button type="button" data-mi="-0.25" aria-label="Fewer miles">−</button><input id="mi" inputmode="decimal" autocomplete="off" placeholder="0"><button type="button" data-mi="0.25" aria-label="More miles">+</button></div><button class="go">Save</button><p class="soft" id="wtot" style="margin-top:10px"></p></form><div id="wweek" style="margin-top:12px"></div></section>
+<section id="vlist" hidden><img class="ban" src="img-gym.jpg" alt="" style="object-position:30% 30%"><div id="lhero"></div><div id="list"></div></section>
+<div id="vprog" hidden><p class="trainer" id="progempty">Save a workout to start your graph!</p><section id="prog0" hidden style="padding-top:6px"><p class="lead" id="proghead" style="margin:0 0 12px"></p><img class="ban" src="img-trophy.jpg" alt="" style="object-position:70% 35%;margin-top:0">
+<div class="trainer pcard" style="margin:0"><svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2b2d33"/><circle cx="50" cy="50" r="40" fill="none" stroke="#3d4048" stroke-width="3"/><circle cx="50" cy="50" r="29" fill="#202226"/><circle cx="50" cy="50" r="11" fill="#0a0b0d" stroke="#50535c" stroke-width="3"/></svg><div class="big" id="lifted" style="font-size:44px;color:var(--c)"></div><p class="soft" id="since"></p><p id="walked" style="margin-top:8px;font-weight:700;font-size:20px;color:#8fcf5f"></p></div>
+<div class="two" hidden><div class="trainer"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#ffb35c" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="24" width="64" height="58" rx="9" stroke-width="8"/><path d="M34 14V30M66 14V30" stroke-width="8"/><path d="M35 56L46 67L66 46" stroke-width="8"/></svg><div><div class="big" id="days"></div><span class="soft">workout days</span></div></div><div class="trainer"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6C56 28 80 38 80 62A30 30 0 0 1 20 62C20 48 28 40 34 32C36 44 42 46 44 40C46 30 44 18 50 6Z" fill="#ff7a1a"/><path d="M50 52C54 62 64 64 64 76A14 14 0 0 1 36 76C36 66 46 62 50 52Z" fill="#ffd23f"/></svg><div><div class="big" id="weeks"></div><span class="soft" id="weeksl">weeks in a row</span></div></div></div>
+<div class="trainer" style="margin-top:10px"><div style="display:flex;justify-content:space-between"><b>This week</b><span class="soft" id="wkn"></span></div><div class="dots" id="wkdots"></div></div>
+<div class="trainer" hidden style="margin-top:10px"><b>Pounds lifted each gym day</b><div class="week" id="dbars" style="--on:var(--fill);--off:var(--panel);grid-template-columns:repeat(5,1fr)"></div></div>
+<button class="trainer" id="next" data-go="medals" style="width:100%;text-align:left;font-weight:400;color:var(--ink);display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;margin-top:10px"><span id="nextm"></span><div><span class="soft">Next medal</span><b id="nextn" style="display:block;font-size:21px"></b><div class="meter"><i id="nextbar"></i></div><span class="soft" id="nextt"></span></div></button></section>
+</div><section id="vmedals" hidden><img class="ban" src="img-trophy.jpg" alt="" style="object-position:70% 35%"><div class="hero" hidden id="mhero" style="--h1:#d19a1e;--h2:#a16207"></div><div class="medals" id="medals"></div></section>
+<section id="vcoach" hidden><p class="lead" style="margin:4px 0 14px">Ask any gym question.</p><div class="chips" id="chips"><button data-q="How do I use the leg curl machine?">How do I use the leg curl?</button><button data-q="Is it normal to feel sore the next day?">Is being sore normal?</button><button data-q="Why do I rest 2 minutes between sets?">Why rest 2 minutes?</button></div><div class="trainer" id="ans" hidden style="margin:0 0 12px"><p class="soft" id="ansq"></p><p id="anst" style="white-space:pre-wrap;margin-top:6px"></p></div><form id="qform" class="trainer" style="margin-top:0" novalidate><label for="q">Your question</label><textarea class="f" id="q" rows="2" maxlength="400" style="margin:6px 0 12px"></textarea><button class="go" id="askbtn">Ask</button></form><p class="soft" style="margin-top:10px">The assistant is an AI. For pain or health worries, ask your doctor or Riley.</p></section>
+<section id="vmsg" hidden><p class="lead" id="about" style="margin:4px 0 14px">How did it go today?</p><div class="trainer" style="margin-top:0"><label for="msg">Your question</label><textarea class="f" id="msg" rows="4" maxlength="600" style="margin:6px 0 14px"></textarea><a class="go" id="sms" href="sms:+15028356153">Send as a text</a><button id="mcopy" type="button" style="width:100%;margin-top:10px">Copy message</button><p class="soft" style="margin-top:10px">Texts go to 502-835-6153</p></div><button data-go="coach" style="width:100%;margin-top:12px;min-height:60px">Or ask the AI assistant</button></section>
+<section id="share" hidden><button id="copy" style="width:100%">Copy my results</button><textarea id="copybox" hidden readonly rows="8" aria-label="Results to copy" style="width:100%;margin-top:10px"></textarea></section></div>
+<style>
+#detail section{background:var(--card);border-radius:18px;padding:16px;margin-top:12px}
+.note{white-space:pre-line;overflow-wrap:anywhere;color:var(--soft);font-size:17px;margin-top:6px}
+#detail .fig{height:170px;margin-top:0}
+.fig{position:relative;height:250px;margin-top:10px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 15px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:var(--soft)}
+#detail .fig.none{height:64px}
+.sr{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px}.sr .step{margin:0 0 10px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;margin:6px 0 14px}
+.step button{font-size:34px;font-weight:500;padding:0;min-height:60px}
+.step input,.f{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);min-height:54px;padding:6px 12px}
+.step input{text-align:center;font-size:28px;font-weight:700}
+label{font-weight:600;display:block}
+.hist{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:12px 0}
+.hist button{min-height:46px;padding:4px 14px;margin-left:6px}
+#err{color:var(--red);font-weight:600;margin-bottom:10px}#err:empty{display:none}
+#bar{position:fixed;inset:auto 0 0;background:#1c1c1e;color:#fff;border-top:1px solid #3a3a3c;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}#bar button{background:#3a3a3c;color:#fff}
+</style>
+<div id="detail" hidden>
+<div class="note" id="note"></div>
+<section><h2 id="formtitle">Log this workout</h2><form id="form" style="margin-top:14px" novalidate>
+<label for="w" id="wl">Weight (lb)</label><div class="step"><button type="button" data-s="w" data-v="-2.5" aria-label="Less weight">−</button><input id="w" inputmode="decimal" autocomplete="off"><button type="button" data-s="w" data-v="2.5" aria-label="More weight">+</button></div>
+<div id="sets"></div>
+
+<p id="err" role="alert"></p><button class="go">Save</button>
+</form>
+</section>
+<section id="prog"><div class="fig"><svg id="chart" role="img" aria-label="Progress graph"></svg></div>
+</section>
+<button id="rest" style="width:100%;margin-top:12px">Start 2 minute rest</button>
+
+<details id="dd"><summary>History and date</summary>
+<label for="date" style="margin-top:18px">Workout date</label><input class="f" type="date" id="date" style="margin-top:6px">
+<div class="seg" style="display:none"></div>
+<h2 id="hh" style="margin-top:26px">Past workouts</h2><div id="history"></div></details>
+<details id="plan" hidden><summary>Trainer: set his goal</summary><div class="trainer" style="margin:0 0 18px"><form id="pform" style="margin-top:12px" novalidate><label for="pt">Goal weight (lb)</label><input class="f" id="pt" inputmode="decimal" style="margin:6px 0 12px"><label for="pn">Note to him</label><textarea class="f" id="pn" rows="3" maxlength="500" style="margin:6px 0 12px"></textarea><button class="go">Save goal</button><p id="pmsg" role="status"></p></form></div></details></div>
+</main>
+<svg id="mtn" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V70L60 48L110 66L170 30L215 58L260 40L320 72L400 44V110Z" fill="#24180f"/><path d="M0 110V88L80 70L150 86L220 62L300 90L400 72V110Z" fill="#2e1f14"/></svg>
+<div id="bar" hidden><div class="wrap"><span id="bartext" role="status"></span><button id="barbtn"></button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const EX=[
+{id:'squat',day:'leg',n:'Squat',no:1,w:100,tip:"Keep knees a little bent at the top."},
+{id:'leg-extension',day:'leg',n:'Leg extension',no:2,w:70},
+{id:'hamstring-curl',day:'leg',n:'Leg curl',no:3,w:70},
+{id:'back-extension',day:'leg',n:'Back extension',no:7,w:160},
+{id:'abductor',day:'leg',n:'Abductor',no:11,w:80},
+{id:'chest-press',day:'upper',n:'Chest press',w:70},
+{id:'tricep-pushdown',day:'upper',n:'Tricep pushdown',w:75},
+{id:'cable-row',day:'upper',n:'Cable row',w:80},
+{id:'rack-row',day:'upper',n:'Row machine',w:55,side:1},
+{id:'lateral-raises',day:'upper',n:'Lateral raises',w:15},
+{id:'front-raises',day:'upper',n:'Front raises',w:12}];
+const WGOAL=3.5,HEX='50,4 90,27 90,73 50,96 10,73 10,27',COLS=['#ee8a2c','#ee8a2c','#ff453a','#8b5cf6','#ee8a2c','#5f9e3c','#f08a24','#ee8a2c','#d9a21b'];
+const START='2026-09-13';
+/* Daily line: a different one each day for 189 days from Dec 10, 2026. Figures: CDC/NCHS (adults 75-84: 14.6% strength train 2+ days a week, so 3-4 days is under that, 30.9% meet aerobic guidelines; 35.3% of adults 75+ inactive; 2010: 6.4% of 75+ meet both); about 48% of older adults drop out of exercise within 6 months (Brown et al.). */
+const QUOTES=["Under 15% of people your age lift 3-4 days a week. You do!", "About 1 in 3 people over 75 don't exercise at all. Not you!", "Only 3 in 10 people your age get enough exercise. You do!", "Only 1 in 16 your age do strength and cardio. You do both!", "Showing up is the hardest part, and you keep doing it.", "Half of older adults quit within 6 months. Not you!", "Strong legs keep you steady on your feet.", "Every walk is a gift to your heart.", "Slow and steady still wins.", "You're stronger today than the day you started.", "A little effort every day adds up to a lot.", "The best workout is the one you actually do.", "You're proof it's never too late to start.", "Your muscles don't know your age. Keep them busy.", "Today's reps are tomorrow's strength.", "Good things happen when you keep moving.", "Every step counts, and you take plenty.", "Small wins make big changes.", "You didn't come this far to stop now.", "Strength is built one visit at a time.", "Keep going. Your future self says thanks.", "A good day starts with a good walk.", "Consistency beats intensity every time.", "Feel proud of the work you put in.", "Moving more means living more.", "Your body thanks you for every workout.", "You set the pace. Just keep the pace.", "Healthy habits look good on you.", "Push a little, rest a little, repeat.", "The gym is lucky to have you.", "Each workout is a promise kept to yourself.", "Better balance starts with stronger legs.", "Today is a great day to feel strong.", "You're writing a great story. Keep going.", "Energy comes from moving, not resting.", "Steady effort builds steady strength.", "You inspire more people than you know.", "Be the guy who never skips the walk.", "One more rep, one more step, one more win.", "Exercise is the best medicine with no line.", "Strong today, independent tomorrow.", "Keep showing up. That's the whole secret.", "Your hard work is paying off.", "Fresh air and a good walk clear the mind.", "Being active is a gift you give your family.", "Every set makes everyday life easier.", "Champions are made on ordinary days.", "A strong body makes a happy mind.", "Today, just beat yesterday.", "You're never too old to get stronger.", "Breathe deep, move well, feel good.", "Your grandkids are proud of you.", "Strength lets you keep doing what you love.", "The work you do today shows up tomorrow.", "Rest days count too. Recover well.", "Good form beats heavy weight.", "Keep your chin up and your feet moving.", "Each walk adds a little sunshine to the day.", "Habits like yours keep you young.", "You're building a stronger you.", "Every visit is a vote for your health.", "Don't count the days. Make the days count.", "Progress, not perfection.", "Your legs carried you here. Keep them strong.", "Momentum is on your side.", "Make today a strong one.", "A walk a day keeps the stiffness away.", "You've got more in the tank than you think.", "Feeling good is the best reward.", "Stay steady. The results will follow.", "Muscle is the best kind of savings account.", "You're doing something most people only talk about.", "Strong hands, strong heart, strong you.", "Every workout makes stairs a little easier.", "Keep it simple: show up and do your best.", "Today's effort, tomorrow's freedom.", "A little sweat never hurt anybody.", "Good health is worth every rep.", "You're on a winning streak. Keep it going.", "Take it one machine at a time.", "Your steady work is an example to everyone.", "Stronger muscles protect strong bones.", "There's no finish line, just a better you.", "Smile. You're doing great.", "A good workout makes for a good night's sleep.", "Be proud of how far you've come since September.", "Small steps lead to big places.", "The hardest lift is getting out the door. Done!", "Health is wealth, and you're getting richer.", "Every day you move is a good day.", "Keep your body busy and your spirit bright.", "You make it look easy.", "Discipline today, comfort tomorrow.", "Walk tall and stay strong.", "You're adding life to your years.", "Strength isn't about age. It's about effort.", "You keep showing up. That's what winners do.", "Every rep is a small victory.", "Feel the burn, enjoy the gain.", "A strong core keeps you standing tall.", "Your routine is your superpower.", "Today is another chance to feel great.", "Never underestimate a man who keeps moving.", "Be patient. Strength takes time.", "Steady habits build a steady life.", "Great job getting here today.", "Your heart loves a good walk.", "Stronger every week. Keep it rolling.", "Hard work feels good when it's done.", "Keep moving forward, one step at a time.", "You've got this, Frank.", "The best project you'll ever work on is you.", "Move today so you can move tomorrow.", "Good things take time, and you're putting it in.", "You're tougher than any machine in here.", "Stay active, stay sharp.", "Each workout is money in the health bank.", "Fit at any age. You're proving it.", "Keep calm and lift on.", "Today, be proud of just showing up.", "Strong muscles mean fewer falls.", "A good walk can fix a lot of things.", "You're building strength that lasts.", "Every great journey has bumps. Keep going.", "Your effort today matters.", "Old habits die hard. Good thing yours are healthy.", "Nothing beats the feeling after a workout.", "You're a regular now. That's something.", "Let's make the most of today.", "Strength comes from what you once thought you couldn't do.", "The weights don't lift themselves. Good thing you do.", "Your hard work is noticed.", "Keep moving and the years stay kind.", "A strong body supports a full life.", "Celebrate every little win.", "Discipline is doing it even on slow days.", "Staying active is the best gift to yourself.", "Walking is the simplest way to feel better.", "You're living proof that effort works.", "Each set gets you closer to your goals.", "Do it for the you of next year.", "Move with purpose today.", "Your consistency is impressive.", "Great things never come from comfort zones.", "Keep your streak alive.", "A healthy body is a happy home.", "Every bit of effort counts.", "Stay strong. You're doing amazing.", "Your body can do more than you think.", "Getting stronger is a decision. You made it.", "A walk in the fresh air is good for the soul.", "You've earned every bit of your progress.", "Let your actions do the talking.", "Keep the wheels turning.", "A strong back makes every day easier.", "You're doing the work. Enjoy the results.", "Life is better when you're moving.", "Today's sweat is tomorrow's smile.", "Keep up the great routine.", "You don't have to be fast. Just keep going.", "Fitness is a journey. Enjoy the ride.", "A little stronger today than yesterday.", "Effort is never wasted.", "Stay with it. It's working.", "Every good habit starts with one day.", "You're a role model for the whole family.", "Keep your goals close and your sneakers closer.", "Strong is a feeling, and you've earned it.", "Your health is worth showing up for.", "A steady pace gets you anywhere.", "Keep going. Spring is coming.", "Every workout is a fresh start.", "Great effort deserves a great rest. Enjoy it.", "Today is a perfect day to be active.", "You're making every day count.", "Stay the course. You're doing great.", "Six months of strong days ahead. Let's go!", "Your effort today lights up tomorrow.", "Strong arms make carrying groceries a breeze.", "Keep stacking good days.", "Winter or summer, you keep showing up.", "Being active keeps your mind sharp too.", "Your routine is a recipe for a long, good life.", "Nobody can do your workout for you. You're doing it!", "Good posture starts with a strong back.", "Look at you go!", "Another day, another win.", "Keep it up. The best is yet to come.", "Proud of you for getting moving today."];
+const NUM=k=>EX.filter(x=>x.day===k).length;
+const DAILY=["You showed up!","Every rep counts!","You've got this!","Stronger every day!","Keep it going!","Great day to move!","Be proud!"];
+const CHEER=['Nice work, Frank!','Way to go, Frank!','Strong work, Frank!',"That's how it's done!",'Keep it up, Frank!'];
+const KEY='bop-workout-v1';
+const RESET_T=1796917560000; /* entries saved before the Dec 10 reset (incl. test saves) are ignored */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const loc=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const nice=(s,o={weekday:'short',month:'short',day:'numeric'})=>s===iso()&&o.weekday?'Today':loc(s).toLocaleDateString('en-US',o);
+const sum=r=>r.reduce((a,b)=>a+b,0);
+const valid=(d,e)=>/^\d{4}-\d\d-\d\d$/.test(d)&&e&&typeof e==='object'&&Number.isFinite(e.t)&&e.t>=RESET_T&&(e.del||(Number.isFinite(e.w)&&Array.isArray(e.r)&&e.r.length&&e.r.every(Number.isFinite)));
+let about='',aboutId='',view='home',log={},plan={},day='leg',cur=null,metric='w',owner=false,db=null,ready=false,canWrite=true,dateTouched=false,editing=null;
+try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');for(const x of [...EX,{id:'walk'}])for(const [d,e] of Object.entries(j[x.id]||{}))if(valid(d,e))(log[x.id]??={})[d]=e}catch{}
+const cache=()=>{try{localStorage.setItem(KEY,JSON.stringify(log));return true}catch{return false}};
+let PASTC=null;
+/* Estimated history: from START, a workout every other day (upper first, then leg) at today's goal weights, 3 sets of 10, plus a 2.5 mile walk on those days. */
+const PW={squat:90,'leg-extension':62.5,'chest-press':67.5,'tricep-pushdown':70,'cable-row':75,'back-extension':150};
+function past(){if(PASTC)return PASTC;PASTC={};const end=iso();for(let k=0;;k++){const t=loc(START);t.setDate(t.getDate()+2*k);const d=iso(t);if(d>=end)break;const dy=k%2?'leg':'upper';(PASTC.walk??={})[d]={w:2.5,r:[1],t:0,est:1};for(const x of EX)if(x.day===dy)(PASTC[x.id]??={})[d]={w:PW[x.id]??x.w,r:[10,10,10],t:0,est:1}}return PASTC}
+const ents=id=>Object.entries({...(past()[id]||{}),...(log[id]||{})}).filter(([,e])=>!e.del).map(([d,e])=>({d,...e})).sort((a,b)=>a.d<b.d?-1:1);
+const unit=x=>x.side?' lb each side':' lb';
+const target=x=>Number.isFinite(plan[x.id]?.target)?plan[x.id].target+unit(x):(x.range||x.w)+unit(x);
+const status=s=>{$('status').hidden=true;$('share').hidden=true;return;$('status').textContent=s;$('status').hidden=/^(Connect|Saving|Saved and shared)/.test(s);$('share').hidden=$('status').hidden};
+const localMsg='Saved on this phone only.';
+
+/* ---------- saving ---------- */
+const server={},exists={},chain={};
+function push(id){
+  if(!db||!ready||!canWrite)return;
+  chain[id]=(chain[id]||Promise.resolve()).then(async()=>{
+    const diff={};for(const [d,e] of Object.entries(log[id]||{}))if(!(server[id]?.[d]?.t>=e.t))diff[d]=e;
+    if(!Object.keys(diff).length)return;
+    status('Saving…');
+    const ref=db.doc('log/'+id);
+    const write=()=>exists[id]?ref.update({e:diff}):ref.set({e:diff});
+    try{
+      try{await write()}catch(x){if(x?.code!=='unavailable')throw x;await new Promise(r=>setTimeout(r,900+Math.random()*900));await write()}
+      exists[id]=true;server[id]={...server[id],...diff};status('Saved and shared with your trainer.');
+    }catch(x){if(x?.code==='invalid_argument')canWrite=false;status(canWrite?'Saved on this phone. Not shared yet.':localMsg)}
+  });
+}
+function put(id,d,e){(log[id]??={})[d]=e;const ok=cache();if(db&&canWrite)push(id);else status(ok?localMsg:'Not saved. Copy your results first.')}
+
+/* ---------- graph ---------- */
+function drawChart(){
+  if(!cur)return;const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const E=ents(cur.id),v=E.map(e=>metric==='w'?e.w:sum(e.r));
+  if(!E.length){s.innerHTML=`<rect width="${W}" height="${H}" rx="14" fill="var(--panel)"/><text x="${W/2}" y="${H/2}" text-anchor="middle" style="font-size:19px">Save once to start your graph</text>`;return}
+  const lo0=Math.min(...v),hi0=Math.max(...v),span=Math.max(hi0-lo0,10),raw=span*1.5/3,st=[5,10,20,25,50,100,200,500].find(k=>k>=raw)||1000;
+  const lo=Math.max(0,Math.floor((lo0-span*.2)/st)*st),hi=Math.ceil((hi0+span*.2)/st)*st,L=44,R=26,T=24,B=34;
+  const t0=+loc(E[0].d),t1=+loc(E.at(-1).d),X=i=>t1===t0?(L+W-R)/2:L+14+(+loc(E[i].d)-t0)/(t1-t0)*(W-L-R-14),Y=n=>T+(hi-n)/(hi-lo)*(H-T-B);
+  let o='';for(let g=lo;g<=hi;g+=st)o+=`<path d="M${L} ${Y(g)}H${W}" stroke="var(--line)"/><text x="${L-8}" y="${Y(g)+5}" text-anchor="end">${g}</text>`;
+  const pts=E.map((_,i)=>X(i).toFixed(1)+' '+Y(v[i]).toFixed(1));
+  if(E.length>1)o+=`<path d="M${pts.join('L')}L${X(E.length-1)} ${H-B}L${X(0)} ${H-B}Z" fill="var(--c)" opacity=".16"/><path d="M${pts.join('L')}" fill="none" stroke="var(--c)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  E.forEach((e,i)=>{const last=i===E.length-1;if(last||E.length<30)o+=`<circle cx="${X(i)}" cy="${Y(v[i])}" r="${last?9:5}" fill="var(--c)"/>`});
+  const n=E.length-1,sd=d=>nice(d,{month:'short',day:'numeric'});
+  o+=`<text x="${X(n)}" y="${Y(v[n])-16}" text-anchor="${n?'end':'middle'}" style="font-size:21px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px">${v[n]}${metric==='w'?' lb':' reps'}</text>`;
+  o+=n?`<text x="${L}" y="${H-8}">${sd(E[0].d)}</text><text x="${W-4}" y="${H-8}" text-anchor="end">${sd(E[n].d)}</text>`:`<text x="${X(0)}" y="${H-8}" text-anchor="middle">${sd(E[0].d)}</text>`;
+  s.innerHTML=o;
+}
+/* ---------- achievements ---------- */
+const IC={
+bell:'<path d="M34 50H66" stroke-width="6"/><path d="M33 38V62M67 38V62" stroke-width="9"/><path d="M24 43V57M76 43V57" stroke-width="7"/>',
+cal:'<rect x="30" y="32" width="40" height="38" rx="5" stroke-width="5"/><path d="M40 26V36M60 26V36" stroke-width="5"/><path d="M40 53L48 60L61 46" stroke-width="5"/>',
+up:'<path d="M28 66L43 51L53 58L71 36" stroke-width="6"/><path d="M57 35H72V50" stroke-width="6"/>',
+star:'<path d="M50 27L57 42.500L74 44.500L61.500 56L65 72.500L50 64L35 72.500L38.500 56L26 44.500L43 42.500Z" fill="currentColor" stroke-width="2"/>',
+check:'<path d="M31 51L45 65L70 37" stroke-width="8"/>',
+walk:'<ellipse cx="40" cy="59" rx="8" ry="13" fill="currentColor" stroke-width="0"/><ellipse cx="60" cy="41" rx="8" ry="13" fill="currentColor" stroke-width="0"/>',
+msg:'<path d="M27 32H73V62H50L37 73V62H27Z" stroke-width="6"/>',
+q:'<circle cx="50" cy="50" r="27" stroke-width="6"/><path d="M42 43Q42 34 50 34Q58 34 58 42Q58 48 50 51V56" stroke-width="6"/><circle cx="50" cy="66" r="2.500" fill="currentColor" stroke-width="3"/>',
+walker:'<circle cx="56" cy="18" r="8" fill="currentColor" stroke-width="0"/><path d="M52 32L44 56L56 68L58 88M44 56L34 84M48 38L32 48L28 60M50 36L62 48L74 52" stroke-width="9"/>',
+bars:'<path d="M18 82H84" stroke-width="6"/><rect x="22" y="60" width="12" height="18" rx="2" fill="currentColor" stroke-width="0"/><rect x="40" y="48" width="12" height="30" rx="2" fill="currentColor" stroke-width="0"/><rect x="58" y="34" width="12" height="44" rx="2" fill="currentColor" stroke-width="0"/><path d="M22 50L46 34L58 40L80 18M66 18H80V32" stroke-width="6"/>',
+cup:'<path d="M37 30H63V44A13 13 0 0 1 37 44Z" fill="currentColor" stroke-width="3"/><path d="M37 34H28Q28 47 39 48M63 34H72Q72 47 61 48M50 57V67M38 70H62" stroke-width="5"/>'};
+function ach(){
+  const by={};let pb=0,strong=0;
+  for(const x of EX){const E=ents(x.id);let m=E[0]?.w;for(const e of E){(by[e.d]??=new Set()).add(x.id);if(e.w>m){pb=1;m=e.w}}if(E.length>1&&E.at(-1).w>E[0].w)strong++}
+  const ds=Object.keys(by),most=k=>Math.max(0,...ds.map(d=>EX.filter(x=>x.day===k&&by[d].has(x.id)).length));
+  const wk=new Set(ds.map(d=>{const [y,m,n]=d.split('-').map(Number);return Math.floor((Date.UTC(y,m-1,n)/864e5+3)/7)}));
+  let run=0;for(const w of wk)if(!wk.has(w-1)){let k=1;while(wk.has(w+k))k++;run=Math.max(run,k)}
+  return [['First workout','Save one machine','bell',ds.length,1],['Full leg day','All leg machines in a day','check',most('leg'),NUM('leg')],['Full upper body','All upper body in a day','check',most('upper'),NUM('upper')],['New best','Lift more than before','up',pb,1],['Regular','5 workout days','cal',ds.length,5],['Daily walker','7 walk days','walk',ents('walk').length,7],['Four weeks strong','4 weeks in a row','star',run,4],['Stronger all over','Up on 5 machines','up',strong,5],['Gym champion','25 workout days','cup',ds.length,25]].map(([n,how,ic,v,g],i)=>({n,how,ic,v,g,ok:v>=g,col:COLS[i]}));
+}
+const medal=a=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="${HEX}" fill="${a.ok?a.col:'var(--panel)'}" stroke="${a.ok?'#f2c14e':'var(--line)'}" stroke-width="5"/><g transform="translate(14 14) scale(.72)" style="color:${a.ok?'#fff':'var(--soft)'}" stroke="currentColor">${IC[a.ic]}</g></svg>`;
+const art=ic=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" style="color:#fff">${IC[ic]}</svg>`;
+const ring=(f,c,l)=>`<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--panel)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${f*113.1} 200" transform="rotate(-90 22 22)" opacity="${f>0?1:0}"/><text x="22" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${l}</text></svg>`;
+const spark=()=>PTS.length<2?'View':`<svg viewBox="0 0 60 32" width="60" height="32" aria-hidden="true"><path d="M${PTS.map((p,i)=>(3+i/(PTS.length-1)*54).toFixed(1)+' '+(29-p.v/PTS.at(-1).v*25).toFixed(1)).join('L')}" fill="none" stroke="#ff9500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function medals(){const A=ach(),k=A.filter(a=>a.ok).length;$('mhero').innerHTML=art('cup')+`<div class="big">${k} of ${A.length} earned</div><p>${k?'Keep collecting!':'Your first one is close!'}</p><div class="meter" style="background:rgb(255 255 255/.3);margin:14px 0 0"><i style="width:${k/A.length*100}%;background:#fff"></i></div>`;$('medals').innerHTML=A.map(a=>`<div class="${a.ok?'won':''}">${medal(a)}<b>${a.n}</b><span class="soft">${a.ok?'Earned':(a.g>1?`${a.v} of ${a.g}`:a.how)}</span></div>`).join('')}
+
+/* ---------- how far he has come ---------- */
+let PTS=[];
+function drawHome(){
+  const g=$('hchart'),W=g.clientWidth,H=g.clientHeight;if(!W)return;
+  if(PTS.length<2){g.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" style="font-size:18px">It grows with every workout!</text>`;return}
+  const t0=+loc(PTS[0].d),t1=+loc(PTS.at(-1).d),top=PTS.at(-1).v,B=28,X=p=>10+(+loc(p.d)-t0)/(t1-t0)*(W-22),Y=p=>12+(1-p.v/top)*(H-B-12);
+  const pts=PTS.map(p=>X(p).toFixed(1)+' '+Y(p).toFixed(1)),sd=d=>nice(d,{month:'short',day:'numeric'}),l=PTS.at(-1);
+  g.innerHTML=`<path d="M${pts.join('L')}L${X(l)} ${H-B}L${X(PTS[0])} ${H-B}Z" fill="var(--c)" opacity=".16"/><path d="M${pts.join('L')}" fill="none" stroke="var(--c)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(l)}" cy="${Y(l)}" r="8" fill="var(--c)"/><text x="4" y="${H-6}">${sd(PTS[0].d)}</text><text x="${W-4}" y="${H-6}" text-anchor="end">${sd(l.d)}</text>`;
+}
+function progress(){
+  const tot={};for(const x of EX)for(const e of ents(x.id))tot[e.d]=(tot[e.d]||0)+e.w*sum(e.r)*(x.side?2:1);
+  const ds=Object.keys(tot).sort();let c=0;PTS=ds.map(d=>({d,v:c+=tot[d]}));
+  $('prog0').hidden=!ds.length;$('progempty').hidden=!!ds.length;if(!ds.length)return;
+  {const wk=Math.floor((loc(iso())-loc(START))/6048e5);$('proghead').textContent=`Working out since Sunday, Sep 13, 2026. That's ${wk} weeks strong!`}
+  $('lifted').textContent=Math.round(c).toLocaleString('en-US')+' lb';
+  $('since').textContent='lifted since '+nice(ds[0],{month:'short',day:'numeric'});{const mw=Math.round(sum(ents('walk').map(e=>e.w)));$('walked').textContent=mw?`${mw.toLocaleString('en-US')} miles walked`:''}
+  const A=ach(),nx=A.filter(a=>!a.ok).sort((a,b)=>b.v/b.g-a.v/a.g)[0];
+  $('days').textContent=ds.length;const wr=A.find(a=>a.ic==='star').v;$('weeks').textContent=wr;$('weeksl').textContent=wr===1?'week in a row':'weeks in a row';
+  const t=new Date();let wn=0;
+  $('wkdots').innerHTML=[0,1,2,3,4,5,6].map(i=>{const on=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()-t.getDay()+i)) in tot;wn+=on;return `<span class="${on?'on':''}">${'SMTWTFS'[i]}<i>${on?'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">'+IC.check+'</svg>':''}</i></span>`}).join('');
+  $('wkn').textContent=wn+(wn===1?' day':' days');
+  const L5=ds.slice(-5),mx=Math.max(...L5.map(d=>tot[d]));
+  $('dbars').innerHTML=L5.map(d=>`<span class="on"><b>${Math.round(tot[d]).toLocaleString('en-US')}</b><i style="height:${8+tot[d]/mx*36}px"></i>${nice(d,{month:'numeric',day:'numeric'})}</span>`).join('');
+  $('next').hidden=!nx;
+  if(nx){$('nextm').innerHTML=medal(nx);$('nextn').textContent=nx.n;$('nextbar').style.width=Math.max(4,nx.v/nx.g*100)+'%';$('nextt').textContent=`${nx.v} of ${nx.g}`+(nx.v>0&&nx.g-nx.v===1?'. So close!':'')}
+}
+
+/* ---------- screens ---------- */
+function home(){
+  const L=EX.filter(x=>x.day===day),n=L.filter(x=>ents(x.id).at(-1)?.d===iso()).length;$('lhero').style.cssText=day==='leg'?'--h1:#ffb35c;--h2:#0062cc':'--h1:#ff5a52;--h2:#c81e1e';const hd=n===0?'Ready? Pick a machine!':n===L.length?'You did it!':n===L.length-1?'Almost there!':n*2>=L.length?'Over halfway!':n===1?'Great start!':'Rolling now!';$('lhero').innerHTML=`<p class="lead">${hd}${n?` ${n} of ${L.length} done`:''}</p><div class="lbar"><div class="meter"><i style="width:${n/L.length*100}%;background:var(--h1)"></i></div><b>${n}/${L.length}</b></div>`;medals();progress();
+  const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d},last=EX.flatMap(x=>ents(x.id).map(e=>e.d)).sort().at(-1);
+  const ph=((Math.round((loc(iso())-loc('2026-12-08'))/864e5)%4)+4)%4,tk=ph===0?'leg':ph===2?'upper':'',NM={leg:'Leg day',upper:'Upper body'},till=k=>((k==='leg'?0:2)-ph+4)%4;
+  const sub=k=>till(k)?'Next: '+(till(k)===1?'tomorrow':plus(till(k)).toLocaleDateString('en-US',{weekday:'long'})):`Today · ${dn(k)} of ${NUM(k)}`;
+  $('today').textContent=tk?(EX.filter(x=>x.day===tk).every(x=>ents(x.id).at(-1)?.d===iso())?NM[tk]+' done • Rest tomorrow':NM[tk]+' today'):'Rest day • '+NM[ph===1?'upper':'leg']+' tomorrow';
+  const WK=ents('walk'),tw=WK.find(e=>e.d===iso()),mt=Math.round(sum(WK.map(e=>e.w))*100)/100;
+  if(!$('wform').contains(document.activeElement))$('mi').value=tw?tw.w:'';
+  $('wmsg').textContent='Miles walked today';
+  const wd=new Set(WK.map(e=>e.d)),mx=Math.max(1,...WK.slice(-7).map(e=>e.w));$('whero').innerHTML=`<svg class="wring" viewBox="0 0 200 200" role="img" aria-label="Miles walked today"><defs><linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f0602a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="99" fill="url(#glow)"/><circle cx="100" cy="100" r="80" fill="rgba(22,16,11,.8)"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="14"/><circle cx="100" cy="100" r="86" fill="none" stroke="url(#sun)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${tw?540.4:0} 600" transform="rotate(-90 100 100)" opacity="${tw?1:0}"/><g stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="103" cy="42" r="5" fill="var(--c)"/><path d="M101 53L96 69L104 79L106 91M96 69L88 88M99 57L89 65M101 57L111 65"/></g><text x="100" y="128" text-anchor="middle" font-size="40" font-weight="700" fill="var(--ink)">${tw?esc(tw.w):0} mi</text><text x="100" y="150" text-anchor="middle" font-size="15" fill="var(--soft)">Today</text>${tw?'<text x="100" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#8fcf5f">Done ✓</text>':''}</svg><div class="trainer" style="margin:0 0 10px;padding:10px 16px"><b>This week</b><div class="week" style="--on:var(--fill);--off:var(--panel);margin:0">${[6,5,4,3,2,1,0].map(k=>{const d=plus(-k),m=WK.find(e=>e.d===iso(d));return `<span style="height:70px" class="${m?'on':''}"><i style="height:${m?12+Math.min(1,m.w/mx)*32:6}px"></i>${d.toLocaleDateString('en-US',{weekday:'narrow'})}</span>`}).join('')}</div></div>`+(tw?'<p class="nice"><b>Nice walk!</b> Keep it up, Frank.</p>':'');{const wk=$('whero').querySelector('.trainer');wk?.remove();$('wweek').replaceChildren(...(wk&&WK.some(e=>e.d>=iso(plus(-6)))?[wk]:[]))}{const mw=Math.round(sum(WK.map(e=>e.w)));$('wtot').hidden=!mw;$('wtot').innerHTML=`<b style="font-size:24px;color:#8fcf5f">${mw.toLocaleString('en-US')} miles walked</b><br>since Sep 13`}
+  $('list').innerHTML=EX.filter(x=>x.day===day).map(x=>{const E=ents(x.id),l=E.at(-1),dn=l?.d===iso();
+    return `<button class="row tile${dn?' dn':''}" data-ex="${x.id}"><img class="ph" src="img-${x.id}.jpg" alt=""><span><b>${x.no?`#${x.no} `:''}${x.n}</b><span class="soft">${esc((l?`${l.w}${unit(x)}`:target(x)))}</span></span><span class="act">${dn?'✓ Done':'Start'}</span></button>`}).join('');
+  const A0=ach(),dn=k=>EX.filter(x=>x.day===k&&ents(x.id).at(-1)?.d===iso()).length,lb=Math.round(EX.reduce((a,x)=>a+sum(ents(x.id).map(e=>e.w*sum(e.r)*(x.side?2:1))),0));
+  const fw=till('leg')<till('upper')?'leg':'upper',ow=fw==='leg'?'upper':'leg',CL={leg:'#e0852f',upper:'#c8463a'},LT={leg:'#ffd29c',upper:'#ffb7a8'},mk=A0.filter(a=>a.ok).length,chev='<span class="cv">&#8250;</span>';
+  const wv=tw?.w||0,wf=wv?1:0,dots=(k,c)=>`<span class="dts">${EX.filter(x=>x.day===k).map(x=>`<i style="${ents(x.id).at(-1)?.d===iso()?'background:'+c:''}"></i>`).join('')}</span>`;
+  const lpts=PTS.length>1?PTS.map((p,i)=>(i/(PTS.length-1)*100).toFixed(1)+' '+(38-p.v/PTS.at(-1).v*34).toFixed(1)):['0 30','100 30'];
+  const V={walk:`<svg class="vr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgb(255 255 255/.18)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#5be37d" stroke-width="10" stroke-linecap="round" stroke-dasharray="${wf*263.9} 300" transform="rotate(-90 50 50)" opacity="${wv?1:0}"/><text x="50" y="55" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">${esc(wv)} mi</text></svg>`,
+    [fw]:`<span class="big2">${dn(fw)}<small>/${NUM(fw)}</small></span>${dots(fw,LT[fw])}`,
+    [ow]:`<span class="big2" style="font-size:38px">${plus(till(ow)).toLocaleDateString('en-US',{weekday:'short'})}</span>${dots(ow,LT[ow])}`,
+    progress:`<svg class="vs" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M${lpts.join('L')}L100 40L0 40Z" fill="rgb(255 255 255/.16)"/><path d="M${lpts.join('L')}" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`};
+  const icn=(g,ic,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${ic==='bell'?LT[g]:c}" stroke-linecap="round" stroke-linejoin="round" style="color:${ic==='bell'?LT[g]:c}">${ic==='bell'?'<g transform="translate(-22 -22) scale(1.45)">'+IC.bell+'</g>':IC[ic]}</svg>`;
+  const tile=(g,n,t,ic,c,cls='')=>`<button class="gc ${cls}" data-go="${g}" style="--g:${c}"><span class="top">${icn(g,ic,c)}${chev}</span><span class="vis">${V[g]||''}</span><b>${n}</b><span class="soft">${esc(t)}</span></button>`;
+  $('tiles').innerHTML=tile(fw,tk?"Today's workout":"Tomorrow's workout",NM[fw],'bell',CL[fw],'big').replace('</button>',`<img class="pic" src="img-${(EX.find(x=>x.day===fw&&ents(x.id).at(-1)?.d!==iso())||EX.find(x=>x.day===fw)).id}.jpg" alt=""></button>`)
+    +tile('walk','Walk',mt?`${Math.round(mt).toLocaleString('en-US')} mi walked`:'Add miles','walker','#6c9f3d')
+    +tile('progress','Progress',lb?(lb>=1e4?Math.round(lb/1e3).toLocaleString('en-US')+'K':lb.toLocaleString('en-US'))+' lb lifted':'See your graph','bars','#a8668f')
+    +`<button class="gc slim" data-go="${ow}" style="--g:${CL[ow]}">${icn(ow,'bell',CL[ow])}<span><b>${NM[ow]}</b><span class="soft">Next: ${plus(till(ow)).toLocaleDateString('en-US',{weekday:'long'})}</span></span>${chev}</button>`;
+
+;
+  const tn=tk?dn(tk):0,tt=tk?NUM(tk):1;
+  $('tcard').innerHTML=tk?`<button class="tc" data-go="${tk}"><img src="img-${tk==='leg'?'squat':'chest-press'}.jpg" alt=""><span><span class="soft">Today</span><b>${NM[tk]}</b><div class="meter"><i style="width:${tn/tt*100}%"></i></div><span class="soft">${tn===tt?'All done. Great work!':tn+' of '+tt+' done'}</span></span><span class="pill">${tn===tt?'✓':tn?'Go':'Start'}</span></button>`:`<button class="tc" data-go="walk" style="background:linear-gradient(150deg,#14432a,#1c1c1e 75%)"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#8fcf5f" style="background:#0f2a1a;color:#8fcf5f">${IC.walk}</svg><span><span class="soft">Today</span><b>Rest day</b><span class="soft">${tw?'Walk done. Enjoy your rest!':'Just your walk today'}</span></span><span class="pill" style="background:#5f9e3c">${tw?'✓':'Walk'}</span></button>`;
+  $('trainer').hidden=!owner;if(!owner)return;
+  const by={};for(const x of EX)for(const e of ents(x.id))(by[e.d]??=[]).push({x,e});
+  const ds=Object.keys(by).sort().reverse(),wk=new Date();wk.setDate(wk.getDate()-6);
+  $('trainer').innerHTML=`<h2>Trainer view</h2>`+(ds.length?`<div class="facts"><div><div class="big">${esc(nice(ds[0],ds[0]===iso()?undefined:{month:'short',day:'numeric'}))}</div>last workout</div><div><div class="big">${ds.filter(d=>d>=iso(wk)&&d<=iso()).length}</div>days in the last 7</div></div>`+ds.slice(0,2).map(d=>`<div class="feed"><b>${nice(d)}</b>${by[d].map(({x,e})=>`<div><span>${x.n}</span><span>${e.w} lb, ${e.r.join(' / ')}</span></div>`).join('')}</div>`).join(''):`<p style="margin-top:8px">His workouts will show up here once he saves one.</p>`)+`<p class="soft">Walked ${Math.round(sum(ents('walk').filter(e=>e.d>=iso(wk)).map(e=>e.w))*100)/100} mi in the last 7 days. Tap a machine to set his goal.</p>`;
+}
+function info(){
+  if(!cur)return;
+  const bits=['Goal: '+target(cur)+', 3 sets, rest 2 min'],lp=ents(cur.id).filter(e=>e.d<iso()).at(-1);if(lp)bits.push(`Last time: ${lp.w} lb, ${lp.r.join(' / ')} reps`);bits.push('Go slow. Stop if dizzy or in pain.');if(cur.tip)bits.push(cur.tip);
+  const n=plan[cur.id]?.note;if(typeof n==='string'&&n)bits.push('Trainer: '+n);$('note').textContent=bits.join('\n');
+  const E=ents(cur.id).reverse(),EH=E.filter(e=>!e.est);$('hh').textContent=`Past workouts (${EH.length})`;$('chart').parentNode.classList.toggle('none',!E.length);document.querySelector('.seg').hidden=!E.length;
+  $('history').innerHTML=EH.length?EH.map(e=>`<div class="hist"><span><b>${nice(e.d,{month:'short',day:'numeric',year:'numeric'})}</b><br>${e.w} lb, ${e.r.every(n=>n===e.r[0])?e.r[0]:e.r.join(' / ')} reps</span><span><button data-edit="${e.d}">Edit</button><button data-del="${e.d}">Delete</button></span></div>`).join(''):'<p class="soft" style="margin-top:8px">Nothing saved yet.</p>';
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===metric));
+  drawChart();
+}
+function fill(d){
+  const E=ents(cur.id),e=d&&E.find(e=>e.d===d),p=plan[cur.id]?.target;editing=e?d:null;
+  $('w').value=e?e.w:E.at(-1)?.w??(Number.isFinite(p)?p:cur.w);
+  [0,1,2].forEach(i=>{const L=E.at(-1)?.r;$('r'+i).value=e?(e.r[i]??''):(L?.[i]??L?.[0]??10)});
+  $('date').value=d||iso();dateTouched=!!e&&d!==iso();if(dateTouched)$('dd').open=true;$('err').textContent='';
+  $('formtitle').textContent=e&&d!==iso()?'Edit '+nice(d):'Today';$('formtitle').hidden=!(e&&d!==iso());
+}
+function route(){
+  if(!$('bar').hidden&&$('barbtn').textContent!=='Stop'&&Date.now()-barAt>800)hideBar();
+  const h=location.hash.slice(1),x=EX.find(x=>x.id===h);cur=x||null;view=x?'ex':['walk','leg','upper','progress','medals'].includes(h)?h:'home';
+  if(x)day=x.day;else if(view==='leg'||view==='upper')day=view;
+  $('home').hidden=!!x;$('detail').hidden=!x;$('back').hidden=view==='home';
+  $('tiles').hidden=$('tcard').hidden=view!=='home';$('vwalk').hidden=view!=='walk';$('vlist').hidden=view!==day;$('vprog').hidden=view!=='progress';$('vmedals').hidden=view!=='medals';$('vmsg').hidden=view!=='message';$('vcoach').hidden=view!=='coach';if(view==='message'){$('about').textContent=about?'About: '+about:'How did it go today?';upd()}
+  heading();
+  if(x){$('wl').textContent=x.side?'Weight on each side (lb)':'Weight (lb)';fill(iso());fillPlan();info()}else home();
+  scrollTo(0,0);
+}
+function heading(){$('title').textContent=cur?cur.n:{home:'Welcome, Frank',walk:'Your walk',leg:'Leg day',upper:'Upper body',progress:'My progress',medals:'Medals',message:'Ask Riley',coach:'AI assistant'}[view];$('scene').style.display=view==='home'?'':'none';$('today').hidden=true;$('quote').hidden=view!=='home';{const di=Math.round((loc(iso())-loc('2026-12-10'))/864e5);$('quote').textContent=QUOTES[((di%QUOTES.length)+QUOTES.length)%QUOTES.length]}$('mtn').style.display=view==='home'?'':'none';const hi=null;$('hicon').innerHTML=hi?`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="${hi[1]}" stroke-linecap="round" stroke-linejoin="round" style="color:${hi[1]}">${IC[hi[0]]}</svg>`:cur?`<img src="img-${cur.id}.jpg" alt="">`:view==='home'?'<img class="av" src="img-frank.jpg" alt="">':''}
+function fillPlan(){$('plan').hidden=!owner;$('pt').value=plan[cur.id]?.target??cur.w;$('pn').value=plan[cur.id]?.note??'';$('pmsg').textContent=''}
+const refresh=()=>cur?info():home();
+
+$('sets').innerHTML='<p style="font-weight:600;margin-bottom:6px">Reps</p>'+[0,1,2].map(i=>`<div class="sr"><label for="r${i}">Set ${i+1}</label><div class="step"><button type="button" data-s="r${i}" data-v="-1" aria-label="Fewer reps, set ${i+1}">−</button><input id="r${i}" inputmode="numeric" autocomplete="off" placeholder="0"><button type="button" data-s="r${i}" data-v="1" aria-label="More reps, set ${i+1}">+</button></div></div>`).join('');
+
+/* ---------- actions ---------- */
+let touched=false;
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const k=b.dataset;
+  if(k.go){if(k.go!=='coach'){about=k.about&&cur?cur.n:'';aboutId=k.about&&cur?cur.id:''}location.hash=k.go}
+  else if(k.ex)location.hash=k.ex;
+  else if(k.m){metric=k.m;info()}
+  else if(k.s){touched=true;const f=$(k.s);
+    if(f.value.trim()===''&&k.s!=='w'){const i=+k.s[1];f.value=(i?$('r'+(i-1)).value:'')||ents(cur.id).at(-1)?.r[i]||10}
+    else f.value=Math.max(0,(parseFloat(f.value)||0)+ +k.v)}
+  else if(k.q)ask(k.q);
+  else if(k.mi){const f=$('mi');f.value=Math.max(0,(parseFloat(f.value)||0)+ +k.mi)}
+  else if(k.edit){fill(k.edit);touched=true;$('formtitle').scrollIntoView({block:'start'})}
+  else if(k.del){const x=cur,old=log[x.id][k.del];put(x.id,k.del,{del:true,t:Date.now()});touched=false;fill(iso());info();
+    showBar('Workout deleted','Undo',()=>{const {del,...o}=old;put(x.id,k.del,{...o,t:Date.now()+1});hideBar();if(cur)fill(iso());refresh()})}
+});
+$('back').onclick=()=>{location.hash=view==='coach'?'message':view==='message'&&aboutId?aboutId:cur?cur.day:'';route()};
+const mtext=()=>(about?about+': ':'')+$('msg').value.trim();
+function upd(){$('sms').href='sms:+15028356153?&body='+encodeURIComponent(mtext());$('mcopy').textContent='Copy message'}
+$('msg').oninput=upd;
+$('mcopy').onclick=async()=>{try{await navigator.clipboard.writeText(mtext());$('mcopy').textContent='Copied! Paste it in a text.'}catch{$('msg').select()}};
+$('form').oninput=()=>{touched=true};
+$('date').onchange=()=>{dateTouched=touched=true};
+$('form').onsubmit=ev=>{
+  ev.preventDefault();const w=Number($('w').value.trim()),raw=[0,1,2].map(i=>$('r'+i).value.trim()).filter(s=>s!==''&&s!=='0'),r=raw.map(Number),d=dateTouched?$('date').value:iso();
+  const bad=!(w>0&&w<=1500)?'Check the weight.':!r.length?'Add your reps.':r.some(n=>!Number.isInteger(n)||n<1||n>200)?'Check the reps.':!/^\d{4}-\d\d-\d\d$/.test(d)?'Pick a date.':d>iso()?'That date is in the future.':'';
+  $('err').textContent=bad;if(bad)return;
+  const had=new Set(ach().filter(a=>a.ok).map(a=>a.n)),now=Date.now();if(editing&&editing!==d)put(cur.id,editing,{del:true,t:now});
+  put(cur.id,d,{w,r,t:now});touched=false;$('dd').open=false;
+  const won=ach().filter(a=>a.ok&&!had.has(a.n)).map(a=>a.n),dy=cur.day,all=EX.filter(x=>x.day===dy).every(x=>ents(x.id).at(-1)?.d===iso()),msg=won.length?'You earned a medal: '+won.join(', ')+'!':all?'All done today. Great work, Frank!':CHEER[ents(cur.id).length%CHEER.length]+' Saved.';
+  location.hash=all?'':dy;route();showBar(msg,'OK',hideBar);if(won.length||all)party();
+};
+$('wform').onsubmit=ev=>{
+  ev.preventDefault();const m=Number($('mi').value.trim());if(!(m>0&&m<=50)){$('wmsg').textContent='Add your miles.';return}
+  const had=new Set(ach().filter(a=>a.ok).map(a=>a.n));put('walk',iso(),{w:m,r:[1],t:Date.now()});document.activeElement?.blur();
+  const won=ach().filter(a=>a.ok&&!had.has(a.n)).map(a=>a.n);location.hash='';route();showBar(won.length?'You earned a medal: '+won.join(', ')+'!':'Great walk, Frank!','OK',hideBar);
+};
+let sampleFn=null,turns=[],asking=false;
+const RULES=()=>`You are a friendly gym coach inside a workout app for Frank, a man who is almost 80 years old and has been working out since Sunday, September 13, 2026. Keep safety first: slow, controlled moves, steady breathing, never holding his breath, light weight before heavy, and holding on for balance. His trainer is Riley. His plan repeats: leg day, rest day, upper body day, rest day. He walks every day. He does 3 sets on each machine and rests 2 minutes between sets. ${['leg','upper'].map(k=>NM0[k]+': '+EX.filter(x=>x.day===k).map(x=>`${x.n} ${ents(x.id).at(-1)?.w??x.w} lb`).join(', ')).join('. ')}. Answer his question in 2 to 4 short, simple, encouraging sentences. Use plain words and no formatting or lists. If he mentions pain, dizziness, chest trouble or any medical problem, tell him to stop, talk to his doctor, and let Riley know. Never diagnose.`;
+const NM0={leg:'Leg day',upper:'Upper body'};
+async function ask(q){
+  q=String(q).trim();if(!q||asking)return;
+  $('ans').hidden=false;$('ansq').textContent='You asked: '+q;
+  if(!sampleFn){$('anst').textContent='The assistant only works inside Claude. Open this page in the Claude app.';return}
+  asking=true;$('askbtn').disabled=true;$('anst').textContent='Thinking…';turns.push({role:'user',content:q});
+  try{const {text}=await sampleFn([{role:'user',content:RULES()},...turns.slice(-5)],{cache:false,modelTier:'quick',onText:({text})=>{$('anst').textContent=text}});$('anst').textContent=text;turns.push({role:'assistant',content:text});$('q').value=''}
+  catch(e){turns.pop();$('anst').textContent=e?.code==='not_granted'||e?.code==='sampling_disabled'?'The assistant is turned off for this account.':e?.code==='rate_limited'?'Too many questions for now. Try again later.':'Sorry, that did not work. Please try again.'}
+  asking=false;$('askbtn').disabled=false;
+}
+$('qform').onsubmit=ev=>{ev.preventDefault();ask($('q').value)};
+$('pform').onsubmit=async ev=>{
+  ev.preventDefault();const x=cur,t=Number($('pt').value.trim()),m=$('pmsg');if(!(t>0&&t<=1500)){m.textContent='Enter a weight like 62.5.';return}
+  if(!db){m.textContent="Not connected, so this wasn't saved.";return}
+  const p={target:t,note:$('pn').value.trim()};m.textContent='Saving…';
+  try{await db.doc('plan/'+x.id).set(p);plan[x.id]=p;m.textContent='Saved.';info()}catch{m.textContent="Couldn't save that. Try again."}
+};
+$('copy').onclick=async()=>{
+  const all=EX.flatMap(x=>ents(x.id).map(e=>({x,e}))),d=all.map(a=>a.e.d).sort().at(-1);
+  if(!d){$('copy').textContent='Nothing saved to copy yet';return}
+  const txt='Workout, '+nice(d,{month:'short',day:'numeric'})+'\n'+all.filter(a=>a.e.d===d).map(({x,e})=>`${x.n}: ${e.w}${unit(x)}, reps ${e.r.join(' / ')}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied!'}catch{$('copybox').hidden=false;$('copybox').value=txt;$('copybox').select()}
+};
+let tick=0,barT=0;
+function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=document.createElement('div');b.className='party';b.innerHTML=Array.from({length:30},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ee8a2c','#8fcf5f','#ff9f0a','#ff453a','#ffd60a'][i%5]};animation-delay:${Math.random()*.4}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');document.body.append(b);setTimeout(()=>b.remove(),3200)}
+let barAt=0;
+function hideBar(){document.body.style.paddingBottom='';clearInterval(tick);clearTimeout(barT);$('bar').hidden=true}
+function showBar(t,b,f){hideBar();$('bartext').textContent=t;$('barbtn').textContent=b;$('barbtn').onclick=f;$('bar').hidden=false;barAt=Date.now();document.body.style.paddingBottom='96px';barT=setTimeout(hideBar,10000)}
+$('rest').onclick=()=>{
+  const end=Date.now()+120000;showBar('','Stop',hideBar);clearTimeout(barT);
+  const go=()=>{const s=Math.ceil((end-Date.now())/1000);if(s>0)$('bartext').textContent='Rest '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');else{clearInterval(tick);$('bartext').textContent="You're rested. Let's go!";$('barbtn').textContent='OK'}};
+  go();tick=setInterval(go,500);
+};
+addEventListener('hashchange',route);
+const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
+route();
+
+
+}
+</script></body></html>
