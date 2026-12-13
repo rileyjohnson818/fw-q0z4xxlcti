@@ -211,7 +211,8 @@ const cache=()=>{try{localStorage.setItem(KEY,JSON.stringify(log));return true}c
 let PASTC=null;
 /* Estimated history: from START, a workout every other day (upper first, then leg) at today's goal weights, 3 sets of 10, plus a 2.5 mile walk on those days. */
 const PW={squat:90,'leg-extension':62.5,'chest-press':67.5,'tricep-pushdown':70,'cable-row':75,'back-extension':150};
-function past(){if(PASTC)return PASTC;PASTC={};const end=iso();for(let k=0;;k++){const t=loc(START);t.setDate(t.getDate()+2*k);const d=iso(t);if(d>=end)break;const dy=k%2?'leg':'upper';(PASTC.walk??={})[d]={w:2.5,r:[1],t:0,est:1};for(const x of EX)if(x.day===dy)(PASTC[x.id]??={})[d]={w:PW[x.id]??x.w,r:[10,10,10],t:0,est:1}}return PASTC}
+function past(){if(PASTC)return PASTC;PASTC={};const end=iso(),D={leg:[],upper:[]};for(let k=0;;k++){const t=loc(START);t.setDate(t.getDate()+2*k);const d=iso(t);if(d>=end)break;D[k%2?'leg':'upper'].push(d);(PASTC.walk??={})[d]={w:2.5,r:[1],t:0,est:1}}
+for(const x of EX){const L=D[x.day],n=L.length,s=x.id in PW?2*PW[x.id]-x.w:x.w*.85,st=x.w>=30?2.5:.5;L.forEach((d,i)=>{const v=n>1?s+(x.w-s)*i/(n-1):x.w;(PASTC[x.id]??={})[d]={w:Math.min(x.w,Math.round(v/st)*st),r:[10,10,10],t:0,est:1}})}return PASTC}
 const ents=id=>Object.entries({...(past()[id]||{}),...(log[id]||{})}).filter(([,e])=>!e.del).map(([d,e])=>({d,...e})).sort((a,b)=>a.d<b.d?-1:1);
 const unit=x=>x.side?' lb each side':' lb';
 const target=x=>Number.isFinite(plan[x.id]?.target)?plan[x.id].target+unit(x):(x.range||x.w)+unit(x);
@@ -454,7 +455,7 @@ route();
 
 }
 </script><script>
-const VER='2026-12-13a';
+const VER='2026-12-13b';
 (function(){function chk(){try{if(Date.now()-(+sessionStorage.getItem('upd')||0)<60000)return}catch(e){}
 fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER){try{sessionStorage.setItem('upd',Date.now())}catch(e){}location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(()=>{})}
 chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
